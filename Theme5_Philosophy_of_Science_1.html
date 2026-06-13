@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 5 — Philosophy of Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0c;
+  --bg-panel:#16140f;
+  --bg-panel-2:#1c1a14;
+  --gold:#c9a96e;
+  --gold-soft:#d8be8d;
+  --gold-dim:#8a7448;
+  --parchment:#e8e2d4;
+  --muted:#9a9488;
+  --faint:#6b665b;
+  --line:#332f26;
+  --line-soft:#262219;
+  --sage:#8aa985;
+  --rust:#c07351;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--parchment);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+}
+::selection{background:rgba(201,169,110,.28);color:#fff}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:248px;
+  flex-shrink:0;
+  background:var(--bg-panel);
+  border-right:1px solid var(--line);
+  padding:34px 22px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.brand{margin-bottom:30px}
+.brand .eyebrow{
+  font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold-dim);font-weight:500;margin-bottom:9px;
+}
+.brand h1{
+  font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.05;
+  color:var(--parchment);letter-spacing:.005em;
+}
+.brand h1 em{color:var(--gold);font-style:italic}
+.brand .sub{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+
+.navlabel{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px;font-weight:500}
+.navbtn{
+  display:flex;align-items:center;gap:13px;width:100%;
+  background:none;border:none;cursor:pointer;text-align:left;
+  color:var(--muted);font-family:var(--sans);font-size:14.5px;font-weight:400;
+  padding:11px 13px;border-radius:7px;transition:all .18s ease;letter-spacing:.01em;
+}
+.navbtn .ic{
+  width:18px;height:18px;flex-shrink:0;color:var(--faint);transition:color .18s ease;
+}
+.navbtn:hover{background:var(--bg-panel-2);color:var(--parchment)}
+.navbtn:hover .ic{color:var(--gold-dim)}
+.navbtn.active{background:linear-gradient(90deg,rgba(201,169,110,.13),transparent);color:var(--gold);font-weight:500}
+.navbtn.active .ic{color:var(--gold)}
+.navbtn.active{box-shadow:inset 2px 0 0 var(--gold)}
+
+.side-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line-soft);font-size:10.5px;color:var(--faint);line-height:1.7}
+.side-foot b{color:var(--muted);font-weight:500}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;padding:48px 56px 90px;max-width:1180px}
+.view{display:none;animation:fade .4s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.page-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);font-weight:500;margin-bottom:14px}
+.page-title{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.02;letter-spacing:.005em;margin-bottom:16px}
+.page-title em{color:var(--gold);font-style:italic}
+.page-intro{font-size:16px;color:var(--muted);max-width:680px;line-height:1.7;font-weight:300}
+.divider{height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent);margin:34px 0;opacity:.5}
+
+/* ---------- OVERVIEW GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;margin-top:8px}
+.card{
+  background:var(--bg-panel);border:1px solid var(--line);border-radius:11px;
+  padding:24px 22px 22px;cursor:pointer;transition:all .22s ease;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,rgba(201,169,110,.08),transparent 60%);opacity:0;transition:opacity .25s ease}
+.card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card .num{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--gold-dim);letter-spacing:.05em;margin-bottom:11px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.1;color:var(--parchment);margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted);line-height:1.55}
+.card .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10px;letter-spacing:.04em;color:var(--gold-dim);border:1px solid var(--line);padding:3px 9px;border-radius:20px;background:var(--bg)}
+.card .go{position:absolute;bottom:20px;right:20px;color:var(--faint);transition:all .2s ease;opacity:0}
+.card:hover .go{opacity:1;color:var(--gold);transform:translateX(2px)}
+
+/* ---------- LESSON VIEW ---------- */
+.lesson-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.lesson-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{
+  font-size:11.5px;color:var(--muted);background:var(--bg-panel);border:1px solid var(--line);
+  padding:7px 13px;border-radius:20px;cursor:pointer;transition:all .16s ease;font-family:var(--sans);letter-spacing:.01em;
+}
+.chip:hover{color:var(--parchment);border-color:var(--gold-dim)}
+.chip.active{background:var(--gold);color:#1a1610;border-color:var(--gold);font-weight:500}
+.stepper{display:flex;gap:9px}
+.stepbtn{
+  background:var(--bg-panel);border:1px solid var(--line);color:var(--muted);
+  width:40px;height:40px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .16s ease;
+}
+.stepbtn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.stepbtn:disabled{opacity:.3;cursor:not-allowed}
+
+.lesson{display:grid;grid-template-columns:1.5fr 1fr;gap:38px;align-items:start}
+.lesson-figure{
+  background:radial-gradient(130% 110% at 30% 0%,#14120d,#0c0b09);
+  border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:30px;
+}
+.lesson-figure svg{width:100%;height:auto;display:block}
+.fig-cap{font-size:11px;color:var(--faint);text-align:center;margin-top:14px;letter-spacing:.04em;font-style:italic;font-family:var(--serif)}
+
+.lesson-body .l-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-dim);font-weight:500;margin-bottom:12px}
+.lesson-body h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.05;margin-bottom:22px;letter-spacing:.005em}
+.lesson-body h2 em{color:var(--gold);font-style:italic}
+.keypoints{list-style:none;display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.keypoints li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--parchment)}
+.keypoints li::before{
+  content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 4px rgba(201,169,110,.12);
+}
+.keypoints li b{color:var(--gold-soft);font-weight:600}
+.keypoints li .term{font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--gold-soft)}
+.hook{
+  background:linear-gradient(120deg,rgba(201,169,110,.1),rgba(201,169,110,.02));
+  border:1px solid var(--gold-dim);border-radius:11px;padding:18px 20px;position:relative;
+}
+.hook .htag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.hook p{font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.4;color:var(--parchment)}
+
+/* ---------- FLASHCARDS ---------- */
+.fc-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fc-filter{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  background:var(--bg-panel);border:1px solid var(--line);color:var(--gold);
+  font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  padding:9px 16px;border-radius:8px;cursor:pointer;transition:all .16s ease;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{border-color:var(--gold);background:rgba(201,169,110,.08)}
+.fc-count{font-size:12px;color:var(--faint);margin-left:auto;letter-spacing:.03em}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:22px}
+.flip{perspective:1400px;height:188px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:center;
+  border:1px solid var(--line);overflow:hidden;
+}
+.flip-front{background:var(--bg-panel)}
+.flip-front::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.flip-back{background:linear-gradient(150deg,#1d1a13,#141209);transform:rotateY(180deg)}
+.fc-topic{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);font-weight:600;margin-bottom:12px}
+.flip-front .q{font-family:var(--serif);font-size:21px;line-height:1.2;color:var(--parchment)}
+.flip-back .a{font-size:13.5px;line-height:1.55;color:var(--parchment)}
+.flip-back .a b{color:var(--gold-soft);font-weight:600}
+.flip-hint{position:absolute;bottom:14px;right:16px;font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- MCQ ---------- */
+.mcq-progress{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.bar{flex:1;height:5px;background:var(--bg-panel-2);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));width:0;transition:width .4s ease}
+.score{font-size:12.5px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.score b{color:var(--gold);font-weight:600}
+.qcard{background:var(--bg-panel);border:1px solid var(--line);border-radius:13px;padding:30px;margin-bottom:20px}
+.qhead{display:flex;gap:14px;margin-bottom:20px;align-items:baseline}
+.qnum{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-dim);white-space:nowrap}
+.qtopic{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.qtext{font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--parchment);margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:9px;
+  padding:15px 18px;cursor:pointer;color:var(--parchment);font-family:var(--sans);font-size:14.5px;
+  transition:all .16s ease;display:flex;align-items:center;gap:13px;line-height:1.4;
+}
+.opt .mark{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;color:var(--muted);transition:all .16s ease;
+}
+.opt:hover:not(.locked){border-color:var(--gold-dim)}
+.opt:hover:not(.locked) .mark{border-color:var(--gold-dim);color:var(--gold)}
+.opt.correct{border-color:var(--sage);background:rgba(138,169,133,.12)}
+.opt.correct .mark{border-color:var(--sage);background:var(--sage);color:#10120f}
+.opt.wrong{border-color:var(--rust);background:rgba(192,115,81,.12)}
+.opt.wrong .mark{border-color:var(--rust);background:var(--rust);color:#1a0f0a}
+.opt.locked{cursor:default}
+.explain{
+  margin-top:18px;padding:16px 18px;border-radius:9px;background:var(--bg-panel-2);
+  border-left:3px solid var(--gold-dim);font-size:13.5px;line-height:1.6;color:var(--muted);display:none;
+}
+.explain.show{display:block;animation:fade .3s ease}
+.explain b{color:var(--gold-soft);font-weight:600}
+.explain .verdict{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--parchment);display:block;margin-bottom:5px}
+.mcq-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+
+@media(max-width:900px){
+  body{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:18px 20px}
+  .brand{width:100%;margin-bottom:10px}
+  .navlabel{display:none}
+  .navbtn{width:auto}
+  .side-foot{display:none}
+  .main{padding:30px 22px 70px}
+  .lesson{grid-template-columns:1fr}
+  .lesson-figure{position:relative;top:0}
+  .page-title{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .flip-inner{transition:transform .01s!important}
+}
+</style>
+</head>
+<body>
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="eyebrow">Theme 5 · Methodology</div>
+    <h1>Philosophy<br>of <em>Science</em></h1>
+    <div class="sub">From the Empiricists to the death of demarcation</div>
+  </div>
+
+  <div class="navlabel">Study</div>
+  <button class="navbtn active" data-view="overview">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Overview
+  </button>
+  <button class="navbtn" data-view="lessons">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z"/><path d="M4 5v12"/></svg>
+    Lessons
+  </button>
+  <button class="navbtn" data-view="flashcards">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg>
+    Flashcards
+  </button>
+  <button class="navbtn" data-view="mcq">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.8 2.8 0 1 1 3.8 2.6c-.7.3-1 .8-1 1.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+    Quiz
+  </button>
+
+  <div class="side-foot">
+    <b>Sources</b><br>
+    Bem &amp; Looren de Jong (2013), Ch. 3<br>
+    Piekkola (2017), §7.1–7.2
+  </div>
+</aside>
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <section class="view active" id="overview">
+    <div class="page-eyebrow">Course Map</div>
+    <h1 class="page-title"><span id="ovCount">14</span> lessons, one <em>quest</em>.</h1>
+    <p class="page-intro">The story of twentieth-century philosophy of science is the search for a single rule that separates real science from pseudo-science — and the slow discovery that no such rule exists. Work the lessons in order, or jump to any concept below.</p>
+    <div class="divider"></div>
+    <div class="grid" id="overviewGrid"></div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="view" id="lessons">
+    <div class="lesson-bar">
+      <div class="lesson-select" id="lessonChips"></div>
+      <div class="stepper">
+        <button class="stepbtn" id="prevLesson" aria-label="Previous lesson"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="stepbtn" id="nextLesson" aria-label="Next lesson"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="lessonStage"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="view" id="flashcards">
+    <div class="page-eyebrow">Active Recall</div>
+    <h1 class="page-title">Flash<em>cards</em></h1>
+    <p class="page-intro">Tap any card to flip it. Filter by topic, shuffle to test yourself out of order, reset to return to the source sequence.</p>
+    <div class="divider"></div>
+    <div class="fc-controls">
+      <div class="fc-filter" id="fcFilter"></div>
+    </div>
+    <div class="fc-controls" style="margin-top:12px">
+      <button class="btn" id="fcShuffle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>Shuffle</button>
+      <button class="btn" id="fcReset"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+      <span class="fc-count" id="fcCount"></span>
+    </div>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- MCQ -->
+  <section class="view" id="mcq">
+    <div class="page-eyebrow">Exam Practice</div>
+    <h1 class="page-title">Test the <em>theory</em></h1>
+    <p class="page-intro">Fifteen exam-style questions. Pick an answer for immediate feedback and the reasoning behind it. Your running score sits at the top.</p>
+    <div class="divider"></div>
+    <div class="mcq-progress">
+      <div class="bar"><span id="mcqBar"></span></div>
+      <div class="score">Score <b id="mcqScore">0</b> / <span id="mcqTotal">0</span></div>
+    </div>
+    <div id="mcqStage"></div>
+    <div class="mcq-foot">
+      <button class="btn" id="mcqReset"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restart quiz</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================================
+   DATA  —  lessons (with hand-built SVG diagrams), flashcards, MCQs
+   ===================================================================== */
+const C = { gold:'#c9a96e', goldS:'#d8be8d', goldD:'#8a7448', parch:'#e8e2d4',
+  muted:'#9a9488', faint:'#6b665b', sage:'#8aa985', rust:'#c07351',
+  panel:'#1a1813', line:'#3a3528', bg:'#0f0e0c' };
+
+const LESSONS = [
+/* ============================ LESSON 1 ============================ */
+{
+ id:'empiricists', short:'Empiricists', eyebrow:'Pioneers · Piekkola §7.1',
+ title:'The <em>Empiricists</em>: Locke & Hume',
+ blurb:'How the senses slowly lost their grip on reality.',
+ tags:['Locke','Hume','Berkeley','Kant'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="150" y="26" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.gold}">The world of objects</text>
+  <text x="470" y="26" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.goldS}">The world as it appears</text>
+  <line x1="40" y1="34" x2="260" y2="34" stroke="${C.line}"/><line x1="360" y1="34" x2="580" y2="34" stroke="${C.line}"/>
+  <!-- shrinking wedge of "access to reality" -->
+  <path d="M310 50 L300 460 L320 460 Z" fill="${C.goldD}" opacity="0.18"/>
+  <line x1="310" y1="50" x2="310" y2="460" stroke="${C.goldD}" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+  ${[
+    ['Galileo','Primary qualities','Secondary qualities','accessible',60],
+    ['Locke','Objects (real)','Primary + secondary as ideas','representation',128],
+    ['Berkeley','Objective idea (in God)','All qualities = perceived','idealism',196],
+    ['Hume','Objective world — unknowable','Impressions & ideas only','scepticism',264],
+    ['Kant','Thing-in-itself — unknowable','Categories of the mind','phenomena',332],
+    ['Helmholtz','Unknowable objects','Unconscious inference','indirect realism',400]
+  ].map(([n,l,r],i)=>{
+    const y=[60,128,196,264,332,400][i];
+    return `<circle cx="310" cy="${y}" r="6" fill="${C.gold}"/><circle cx="310" cy="${y}" r="11" fill="none" stroke="${C.goldD}" opacity="0.5"/>
+    <text x="310" y="${y-16}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.parch}">${n}</text>
+    <line x1="299" y1="${y}" x2="255" y2="${y}" stroke="${C.line}"/><line x1="321" y1="${y}" x2="365" y2="${y}" stroke="${C.line}"/>
+    <text x="248" y="${y+4}" text-anchor="end" font-size="11.5" fill="${C.muted}">${l}</text>
+    <text x="372" y="${y+4}" font-size="11.5" fill="${C.muted}">${r}</text>`;
+  }).join('')}
+  <text x="60" y="448" font-size="10.5" fill="${C.rust}" font-style="italic">reality recedes →</text>
+  <text x="372" y="448" font-size="10.5" fill="${C.sage}" font-style="italic">we only ever reach our own ideas</text>
+ </svg>`,
+ cap:'Figure 7.2 — Stages in the empiricist debate',
+ points:[
+  '<b>Locke</b> (1632–1704): the mind is a <span class="term">tabula rasa</span> — no innate ideas. All knowledge comes from experience. We perceive <b>ideas that represent objects</b>, never the objects themselves (<span class="term">representationalism</span>).',
+  '<b>Primary qualities</b> (size, shape, motion) produce ideas that <i>resemble</i> their cause; <b>secondary qualities</b> (colour, sound) are produced in us and resemble nothing in the object.',
+  '<b>Hume</b> (1711–1776): experience gives only <span class="term">impressions</span> (sensations) and fainter <span class="term">ideas</span>. He kept the empiricist line but rejected any knowledge of an objective world beyond sensation.',
+  'Hume\'s three <b>laws of association</b> — resemblance, contiguity, cause &amp; effect — bind ideas together and hint at lawful regularity in the mind.',
+  '<b>Berkeley</b> turns this idealist ("to be is to be perceived"); <b>Kant</b> answers Hume with innate <b>categories of mind</b>; <b>Helmholtz</b> recasts perception as <b>unconscious inference</b> — all landing on <span class="term">indirect realism</span>.'
+ ],
+ hook:'Locke wipes the slate clean; Hume hands you nothing but impressions — and the real world keeps backing away down the page.'
+},
+/* ============================ LESSON 2 ============================ */
+{
+ id:'induction', short:'Induction', eyebrow:'The Problem of Induction · Hume',
+ title:'The Problem of <em>Induction</em>',
+ blurb:'Why no pile of observations can ever reach certainty.',
+ tags:['Hume','Causation','Necessity'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="20" y="24" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.gold}">1 · The inductive leap</text>
+  ${[0,1,2,3].map(r=>`${[0,1,2].map(c=>`<g transform="translate(${30+c*52},${44+r*30})"><ellipse cx="14" cy="10" rx="13" ry="8" fill="none" stroke="${C.parch}" stroke-width="1.2"/><path d="M14 3 q6 -7 9 0" fill="none" stroke="${C.parch}" stroke-width="1.2"/></g>`).join('')}`).join('')}
+  <text x="30" y="172" font-size="11" fill="${C.muted}">a million white swans observed…</text>
+  <path d="M210 95 L290 95" stroke="${C.goldD}" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <text x="250" y="86" text-anchor="middle" font-size="10.5" font-style="italic" fill="${C.goldD}">leap</text>
+  <rect x="300" y="70" width="290" height="52" rx="8" fill="${C.panel}" stroke="${C.gold}"/>
+  <text x="445" y="93" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="${C.parch}">"ALL swans are white"</text>
+  <text x="445" y="112" text-anchor="middle" font-size="10.5" fill="${C.muted}">all-known examples → all possible cases</text>
+  <g transform="translate(300,140)"><ellipse cx="20" cy="12" rx="17" ry="10" fill="none" stroke="${C.rust}" stroke-width="1.8"/><path d="M20 3 q8 -9 12 0" fill="none" stroke="${C.rust}" stroke-width="1.8"/></g>
+  <text x="350" y="158" font-size="12" fill="${C.rust}" font-style="italic">…then swan no. 1,000,001 is black.</text>
+  <text x="300" y="178" font-size="10.5" fill="${C.faint}">No number of observations guarantees the next case. Certainty is unfounded.</text>
+
+  <line x1="20" y1="208" x2="600" y2="208" stroke="${C.line}"/>
+  <text x="20" y="240" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.gold}">2 · Hume on causation</text>
+  ${[['Contiguity','near in time/space',40],['Succession','one follows other',225],['Constant\\nconjunction','sequence repeats',410]].map(([t,s,x])=>`
+    <rect x="${x}" y="262" width="170" height="46" rx="8" fill="${C.bg}" stroke="${C.line}"/>
+    <text x="${x+85}" y="285" text-anchor="middle" font-size="13" fill="${C.parch}">${t.replace('\\n',' ')}</text>
+    <text x="${x+85}" y="301" text-anchor="middle" font-size="10" fill="${C.faint}">${s}</text>`).join('')}
+  <path d="M310 312 L310 340" stroke="${C.goldD}" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <g transform="translate(258,344)">
+    <ellipse cx="52" cy="30" rx="50" ry="30" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
+    <path d="M30 26 q22 -22 44 0 M30 34 q22 22 44 0" stroke="${C.gold}" stroke-width="1" fill="none" opacity="0.6"/>
+    <text x="52" y="34" text-anchor="middle" font-size="11.5" fill="${C.goldS}">habit of</text>
+    <text x="52" y="48" text-anchor="middle" font-size="11.5" fill="${C.goldS}">mind</text>
+  </g>
+  <path d="M362 374 L470 374" stroke="${C.rust}" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar3)"/>
+  <text x="416" y="366" text-anchor="middle" font-size="10" fill="${C.rust}" font-style="italic">projects</text>
+  <rect x="472" y="352" width="128" height="46" rx="8" fill="none" stroke="${C.rust}" stroke-dasharray="4 4"/>
+  <text x="536" y="372" text-anchor="middle" font-size="13" fill="${C.rust}">NECESSITY</text>
+  <text x="536" y="389" text-anchor="middle" font-size="9.5" fill="${C.faint}">not in experience</text>
+  <defs>
+   <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.goldD}" stroke-width="1.4"/></marker>
+   <marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.rust}" stroke-width="1.4"/></marker>
+  </defs>
+ </svg>`,
+ cap:'Induction · and causation as a habit of mind',
+ points:[
+  '<b>Induction by simple enumeration</b>: from many observed instances we assert a law about <i>all</i> cases — but a future counter-example can always appear.',
+  'Hume\'s verdict: <b>no matter how many confirmations, absolute certainty is impossible</b>. This is the epistemological problem science still lives with.',
+  'On <b>causation</b>: all we actually observe is <span class="term">contiguity</span> + <span class="term">succession</span> + <span class="term">constant conjunction</span> — never the connection itself.',
+  '<b>Necessity</b> is the essence of cause, yet it is never found in experience. The mind forms a <b>habit</b> and <i>projects</i> necessity onto the world.',
+  'Classical conditioning illustrates the trap: the bell reliably precedes food, but the bell does not <i>cause</i> it — the experimenter does.'
+ ],
+ hook:'A million white swans cannot prove the next one isn\'t black — and the "cause" you feel so sure of is just a habit your mind paints onto the world.'
+},
+/* ============================ LESSON 3 ============================ */
+{
+ id:'positivism', short:'Positivism', eyebrow:'Pioneers · Piekkola §7.2',
+ title:'<em>Positivism</em>: Comte & Mach',
+ blurb:'Strip away metaphysics; keep only what can be observed.',
+ tags:['Comte','Mach','Unity of science'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="20" y="24" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.gold}">Comte · the law of three stages</text>
+  ${[['Theological','gods, spirits, the supernatural','#5a4636',300],
+     ['Metaphysical','abstractions, hidden essences','#7a6240',210],
+     ['Positive','observation & verified relations only',C.gold,120]].map(([t,s,col,y],i)=>`
+    <rect x="${40+i*0}" y="${y}" width="${200+i*60}" height="64" rx="6" fill="${col}" opacity="${i===2?0.95:0.5}"/>
+    <text x="${52}" y="${y+27}" font-family="Cormorant Garamond,serif" font-size="17" fill="${i===2?'#1a1610':C.parch}">${i+1}. ${t}</text>
+    <text x="${52}" y="${y+46}" font-size="10.5" fill="${i===2?'#3a2f1c':C.muted}">${s}</text>`).join('')}
+  <path d="M310 300 L330 130" stroke="${C.goldD}" stroke-width="1.4" stroke-dasharray="3 4" marker-end="url(#ar4)"/>
+  <text x="345" y="220" font-size="10" fill="${C.goldD}" font-style="italic" transform="rotate(-78 345 220)">progress →</text>
+
+  <text x="335" y="24" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="${C.gold}">Mach · the world is bundles of elements</text>
+  <g transform="translate(330,40)">
+   ${Array.from({length:26}).map((_,k)=>{const ang=k*0.9, rr=18+ (k%5)*15; return `<circle cx="${130+Math.cos(ang)*rr*1.2}" cy="${95+Math.sin(ang)*rr}" r="3" fill="${C.goldS}" opacity="0.8"/>`;}).join('')}
+   <ellipse cx="110" cy="70" rx="58" ry="34" fill="none" stroke="${C.sage}" stroke-width="1.3"/>
+   <text x="110" y="44" text-anchor="middle" font-size="11" fill="${C.sage}">"body"</text>
+   <ellipse cx="175" cy="118" rx="50" ry="30" fill="none" stroke="${C.parch}" stroke-width="1.1" opacity="0.7"/>
+   <text x="190" y="150" text-anchor="middle" font-size="11" fill="${C.muted}">"self"</text>
+   <ellipse cx="120" cy="130" rx="44" ry="26" fill="none" stroke="${C.rust}" stroke-width="1" opacity="0.6"/>
+   <text x="95" y="160" text-anchor="middle" font-size="11" fill="${C.rust}" opacity="0.85">"matter"</text>
+   <text x="130" y="100" text-anchor="middle" font-size="9.5" fill="${C.faint}">elements / sensations</text>
+  </g>
+  <line x1="20" y1="372" x2="600" y2="372" stroke="${C.line}"/>
+  <text x="20" y="398" font-size="11.5" fill="${C.muted}"><tspan fill="${C.goldS}">Unity of science:</tspan> every science studies the same elements — they differ only in <tspan font-style="italic">which relations</tspan> they attend to.</text>
+  <text x="20" y="420" font-size="11.5" fill="${C.muted}"><tspan fill="${C.goldS}">Description, not explanation:</tspan> laws merely summarise sensations economically — no hidden "causes" needed.</text>
+  <text x="20" y="442" font-size="11" fill="${C.faint}" font-style="italic">Mach calls Kant's unknowable "thing-in-itself" monstrous and superfluous. → influences Titchener, Watson, Skinner.</text>
+  <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.goldD}" stroke-width="1.4"/></marker></defs>
+ </svg>`,
+ cap:'Comte\'s three stages · Mach\'s phenomenalism',
+ points:[
+  '<b>Comte</b> (1798–1857): science climbs through three stages — <span class="term">theological</span> (supernatural), <span class="term">metaphysical</span> (abstractions), and finally <span class="term">positive</span>, which rests on observation and verified relations between phenomena.',
+  'Positivism <b>rejects metaphysics</b> — first causes, absolute truths, anything beyond experience is "senseless and non-scientific."',
+  '<b>Mach</b> (1838–1916): "the world consists only of our sensations." He prefers the neutral term <span class="term">elements</span>; bodies, matter and the self are just recurring bundles of them.',
+  'Science\'s job is the <b>most economical description</b> of relations between sensations — <b>not explanation</b> via unobservable causes.',
+  'Because all sciences share one subject (elements), Mach argues for the <b>unity of science</b> — a line that runs straight into behaviourism (Skinner\'s functional relations).'
+ ],
+ hook:'Comte climbs three stairs to reach pure observation; Mach dissolves the whole world — even your "self" — into bundles of sensation.'
+},
+/* ===== The Vienna Circle ===== */
+{
+ id:'vienna-circle', short:'Vienna Circle', eyebrow:'Pioneers · Logical Empiricism',
+ title:'The <em>Vienna Circle</em>',
+ blurb:'Scientists who tried to make philosophy as exact as physics.',
+ tags:['Wiener Kreis','Verifiability','Carnap'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <!-- ring of members -->
+  <circle cx="310" cy="120" r="86" fill="none" stroke="${C.goldD}" stroke-dasharray="3 5" opacity="0.6"/>
+  <circle cx="310" cy="120" r="48" fill="${C.gold}" opacity="0.12" stroke="${C.gold}"/>
+  <text x="310" y="114" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">Wiener Kreis</text>
+  <text x="310" y="132" text-anchor="middle" font-size="9.5" fill="${C.muted}">logical empiricism · 1920s–60s</text>
+  ${['Schlick','Carnap','Neurath','Feigl','Hahn'].map((n,i)=>{const a=(-90+i*72)*Math.PI/180;const x=310+Math.cos(a)*86,y=120+Math.sin(a)*86;return `<circle cx="${x}" cy="${y}" r="6" fill="${C.gold}"/><text x="${x}" y="${y<120?y-12:y+18}" text-anchor="middle" font-size="11" fill="${C.parch}">${n}</text>`;}).join('')}
+  <!-- verifiability gate -->
+  <text x="20" y="244" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">The verifiability theory of meaning</text>
+  <rect x="20" y="258" width="120" height="48" rx="8" fill="${C.panel}" stroke="${C.goldD}"/>
+  <text x="80" y="287" text-anchor="middle" font-size="12.5" fill="${C.parch}">a statement</text>
+  <path d="M140 282 L188 282" stroke="${C.goldD}" stroke-width="1.4" marker-end="url(#arv)"/>
+  <path d="M250 258 L312 282 L250 306 L188 282 Z" fill="${C.bg}" stroke="${C.gold}"/>
+  <text x="250" y="278" text-anchor="middle" font-size="10.5" fill="${C.goldS}">how could</text>
+  <text x="250" y="292" text-anchor="middle" font-size="10.5" fill="${C.goldS}">it be verified?</text>
+  <path d="M312 270 L470 246" stroke="${C.sage}" stroke-width="1.4" marker-end="url(#ars)"/>
+  <text x="386" y="250" text-anchor="middle" font-size="10" fill="${C.sage}">specifiable</text>
+  <rect x="472" y="226" width="128" height="42" rx="8" fill="${C.sage}" opacity="0.14" stroke="${C.sage}"/>
+  <text x="536" y="252" text-anchor="middle" font-size="12.5" fill="${C.sage}">meaningful</text>
+  <path d="M312 294 L470 318" stroke="${C.rust}" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+  <text x="386" y="322" text-anchor="middle" font-size="10" fill="${C.rust}">no way at all</text>
+  <rect x="472" y="298" width="128" height="50" rx="8" fill="${C.rust}" opacity="0.10" stroke="${C.rust}"/>
+  <text x="536" y="320" text-anchor="middle" font-size="12.5" fill="${C.rust}">non-sense</text>
+  <text x="536" y="337" text-anchor="middle" font-size="9.5" fill="${C.faint}">"God is love" — not even false</text>
+  <!-- context strip -->
+  <line x1="20" y1="378" x2="600" y2="378" stroke="${C.line}"/>
+  <text x="20" y="402" font-size="11.5" fill="${C.muted}"><tspan fill="${C.goldS}">Under the Nazis</tspan> Carnap, Neurath and Feigl emigrated to the USA, reshaping Anglo-American philosophy.</text>
+  <text x="20" y="424" font-size="11.5" fill="${C.muted}"><tspan fill="${C.goldS}">Not naïve empiricists:</tspan> Carnap allowed pragmatic, conventional choice of linguistic framework —</text>
+  <text x="20" y="442" font-size="11.5" fill="${C.faint}" font-style="italic">closer to Kuhn\'s paradigms than later critics admitted.</text>
+  <defs>
+   <marker id="arv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.goldD}" stroke-width="1.4"/></marker>
+   <marker id="ars" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.sage}" stroke-width="1.4"/></marker>
+   <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.rust}" stroke-width="1.4"/></marker>
+  </defs>
+ </svg>`,
+ cap:'The Wiener Kreis and the verifiability gate',
+ points:[
+  'The <span class="term">Wiener Kreis</span> (Vienna Circle) were scientists, mathematicians and logicians who wanted philosophy to be <b>as exact as natural science</b>.',
+  'Their banner was <span class="term">logical empiricism</span>: science is statements describing positive facts, plus the logical relations between them.',
+  'The <b>verifiability theory of meaning</b>: a statement means something only if you can say how it could be verified — otherwise it is literally <span class="term">non-sense</span> (not even false).',
+  'Under the Nazis, members (Carnap, Neurath, Feigl) <b>emigrated to the United States</b>, where the movement became a major force in American philosophy.',
+  'They were <b>no naïve empiricists</b>: Carnap allowed pragmatic, conventional choice of linguistic framework — arguably close to a Kuhnian paradigm.'
+ ],
+ hook:'A circle of physicists-turned-philosophers in 1920s Vienna asked one thing of every sentence: tell me how I could check you — or be silent.'
+},
+/* ============================ LESSON 4 ============================ */
+{
+ id:'demarcation', short:'Demarcation', eyebrow:'The Central Question',
+ title:'The <em>Demarcation</em> Problem',
+ blurb:'The fence between science and snake oil — that nobody could build.',
+ tags:['Criterion','Pseudo-science','Vienna Circle'],
+ svg:`<svg viewBox="0 0 620 470" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <rect x="20" y="60" width="270" height="330" rx="10" fill="${C.gold}" opacity="0.10"/>
+  <rect x="330" y="60" width="270" height="330" rx="10" fill="${C.rust}" opacity="0.08"/>
+  <text x="155" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" fill="${C.gold}">SCIENCE</text>
+  <text x="155" y="112" text-anchor="middle" font-size="10.5" fill="${C.muted}">rational · objective · progressive</text>
+  <text x="465" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" fill="${C.rust}">PSEUDO-SCIENCE</text>
+  <text x="465" y="112" text-anchor="middle" font-size="10.5" fill="${C.faint}">metaphysics · superstition · ideology</text>
+  ${['chemistry','Einstein','cognitive psych.'].map((t,i)=>`<text x="60" y="${160+i*40}" font-size="12.5" fill="${C.parch}">✓ ${t}</text>`).join('')}
+  ${['alchemy','astrology','snake oil'].map((t,i)=>`<text x="380" y="${160+i*40}" font-size="12.5" fill="${C.faint}">✗ ${t}</text>`).join('')}
+  <!-- the fence / criterion -->
+  <line x1="310" y1="50" x2="310" y2="400" stroke="${C.goldD}" stroke-width="2"/>
+  ${Array.from({length:9}).map((_,i)=>`<line x1="296" y1="${70+i*38}" x2="324" y2="${70+i*38}" stroke="${C.goldD}" stroke-width="1.4"/>`).join('')}
+  <rect x="245" y="300" width="130" height="78" rx="9" fill="${C.panel}" stroke="${C.gold}"/>
+  <text x="310" y="324" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">demarcation</text>
+  <text x="310" y="342" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">criterion</text>
+  <text x="310" y="362" text-anchor="middle" font-size="9.5" fill="${C.muted}">universal · ahistoric · algorithmic</text>
+  <!-- two proposals stamped failed -->
+  <g transform="translate(40,408)">
+   <rect x="0" y="0" width="250" height="48" rx="8" fill="${C.bg}" stroke="${C.line}"/>
+   <text x="14" y="22" font-size="12.5" fill="${C.parch}">Verifiability <tspan fill="${C.faint}" font-size="10">— Vienna Circle</tspan></text>
+   <text x="14" y="40" font-size="11" fill="${C.rust}" font-style="italic">✗ fails</text>
+  </g>
+  <g transform="translate(330,408)">
+   <rect x="0" y="0" width="250" height="48" rx="8" fill="${C.bg}" stroke="${C.line}"/>
+   <text x="14" y="22" font-size="12.5" fill="${C.parch}">Falsifiability <tspan fill="${C.faint}" font-size="10">— Popper</tspan></text>
+   <text x="14" y="40" font-size="11" fill="${C.rust}" font-style="italic">✗ fails</text>
+  </g>
+ </svg>`,
+ cap:'The boundary every philosopher tried — and failed — to draw',
+ points:[
+  'A <b>demarcation criterion</b> is a universal, ahistoric, <b>algorithmic</b> rule that sorts genuine science from pseudo-science — leaving nothing to taste, society or history.',
+  'It mattered <b>politically</b>: the Vienna Circle worked amid post-WWI ideology and Nazism; exposing "vicious ideologies" was a moral concern.',
+  'It belongs to the <span class="term">context of justification</span> — finding it was seen as the core business of philosophy of science.',
+  'Two famous proposals: the logical positivists offered <b>verifiability</b>; Popper offered <b>falsifiability</b>. <b>Neither works.</b>',
+  'The <b>post-positivist</b> moral: no hard-and-fast rule guarantees scientific rationality; theory choice turns out to be <b>socially and historically determined</b>.'
+ ],
+ hook:'Everyone wanted one clean fence between science and snake oil. Verifiability failed, falsifiability failed — the fence was never built.'
+},
+/* ============================ LESSON 5 ============================ */
+{
+ id:'standard-view', short:'Standard View', eyebrow:'Logical Positivism · Bem Ch.3',
+ title:'Logical Positivism & the <em>Standard View</em>',
+ blurb:'Verify or it\'s vapour — the received picture of science.',
+ tags:['Verifiability','D-N','Unity','Vienna Circle'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="20" y="22" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">The logical architecture</text>
+  <!-- layered structure -->
+  <rect x="20" y="34" width="300" height="46" rx="7" fill="${C.panel}" stroke="${C.goldD}"/>
+  <text x="170" y="55" text-anchor="middle" font-size="13" fill="${C.goldS}">Theoretical terms</text>
+  <text x="170" y="71" text-anchor="middle" font-size="9.5" fill="${C.faint}">electron · gravity · personality (unobservable)</text>
+  <rect x="20" y="118" width="300" height="38" rx="7" fill="none" stroke="${C.gold}" stroke-dasharray="4 4"/>
+  <text x="170" y="142" text-anchor="middle" font-size="12" fill="${C.gold}">↑ correspondence rules ↑</text>
+  <rect x="20" y="194" width="300" height="46" rx="7" fill="${C.panel}" stroke="${C.goldD}"/>
+  <text x="170" y="215" text-anchor="middle" font-size="13" fill="${C.parch}">Observation statements</text>
+  <text x="170" y="231" text-anchor="middle" font-size="9.5" fill="${C.faint}">Protokollsätze — "the liquid turned red"</text>
+  <rect x="20" y="278" width="300" height="40" rx="7" fill="${C.bg}" stroke="${C.line}"/>
+  <text x="170" y="303" text-anchor="middle" font-size="12" fill="${C.muted}">Sense data · elementary facts</text>
+  <path d="M170 80 L170 116" stroke="${C.goldD}" stroke-width="1.3"/><path d="M170 158 L170 192" stroke="${C.goldD}" stroke-width="1.3"/><path d="M170 242 L170 276" stroke="${C.goldD}" stroke-width="1.3"/>
+  <text x="338" y="60" font-size="10" fill="${C.muted}">verify or it</text><text x="338" y="74" font-size="10" fill="${C.muted}">is meaningless</text>
+  <text x="338" y="218" font-size="10" fill="${C.muted}">all bound in a</text><text x="338" y="232" font-size="10" fill="${C.muted}">deductive-</text><text x="338" y="246" font-size="10" fill="${C.muted}">nomological system</text>
+
+  <!-- reduction tower -->
+  <text x="430" y="22" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">Unity = reduction</text>
+  ${['Sociology','Psychology','Neuroscience','Biology','Chemistry','Physics'].map((t,i)=>`
+    <rect x="${440+i*8}" y="${36+i*42}" width="${150-i*16}" height="34" rx="5" fill="${i===5?C.gold:C.panel}" stroke="${C.goldD}" opacity="${i===5?0.95:0.7}"/>
+    <text x="${515-i*0}" y="${57+i*42}" text-anchor="middle" font-size="11.5" fill="${i===5?'#1a1610':C.parch}">${t}</text>`).join('')}
+  <text x="600" y="300" text-anchor="end" font-size="10" fill="${C.faint}" font-style="italic">↓ reducible to physics</text>
+
+  <line x1="20" y1="338" x2="600" y2="338" stroke="${C.line}"/>
+  <text x="20" y="362" font-size="12" fill="${C.muted}"><tspan fill="${C.goldS}" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14">Justification</tspan>  how science <tspan font-style="italic">should</tspan> be done — logic, evidence. <tspan fill="${C.gold}">This is all that counts.</tspan></text>
+  <text x="20" y="388" font-size="12" fill="${C.muted}"><tspan fill="${C.faint}" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14">Discovery</tspan>  the messy human story (Einstein\'s coffee) — <tspan fill="${C.faint}">left to psychologists, irrelevant.</tspan></text>
+  <text x="20" y="416" font-size="11.5" fill="${C.muted}"><tspan fill="${C.goldS}">Cumulative progress:</tspan> stack objective facts → ever-closer to the truth.</text>
+  <text x="20" y="440" font-size="11" fill="${C.faint}" font-style="italic">Vienna Circle (Carnap, Neurath, Feigl) · "logical empiricism", 1920s–1960s.</text>
+ </svg>`,
+ cap:'The received view: from sense data up to a logical edifice',
+ points:[
+  '<b>Verifiability theory of meaning</b>: a statement\'s meaning <i>is</i> its method of verification. If it cannot in principle be verified, it is literally <span class="term">non-sense</span> ("God is love" cannot even be false).',
+  'Unobservable <b>theoretical terms</b> are rescued by <span class="term">correspondence rules</span> that tie them to observations ("intelligence = IQ score").',
+  'Theories are <b>linguistic, logical edifices</b> with a <span class="term">deductive-nomological</span> backbone — explanation = subsuming an event under a general law.',
+  '<b>Unity of science</b>: all sciences share methods and logic, so the higher ones <i>reduce</i> (via bridge laws) down to physics.',
+  'Only the <span class="term">context of justification</span> counts; the context of discovery is irrelevant. Science is <b>cumulative</b> — fact stacked on fact toward truth.'
+ ],
+ hook:'Build everything up from pure observation, lash it together with logic, and verify every claim — if you can\'t verify it, it\'s vapour.'
+},
+/* ===== Assumptions of Positivism ===== */
+{
+ id:'assumptions', short:'Assumptions', eyebrow:'Logical Positivism · Lecture 3',
+ title:'<em>Assumptions</em> of Positivism',
+ blurb:'The six load-bearing pillars of the received view.',
+ tags:['Received view','6 assumptions','Neutral observation'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <!-- pediment -->
+  <path d="M40 96 L310 40 L580 96 Z" fill="${C.gold}" opacity="0.14" stroke="${C.gold}"/>
+  <text x="310" y="84" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="19" fill="${C.goldS}">The Received View</text>
+  <rect x="40" y="96" width="540" height="14" fill="${C.goldD}" opacity="0.5"/>
+  <!-- six pillars -->
+  ${[
+    ['1','Observation','statements','(Protokollsätze)'],
+    ['2','Theoretical','terms via','correspondence'],
+    ['3','Deductive-','nomological','structure'],
+    ['4','Unity &amp;','reduction','to physics'],
+    ['5','Justification','only — not','discovery'],
+    ['6','Cumulative','progress','(→ scientism)']
+  ].map((p,i)=>{const x=58+i*87;const isBase=i===0;const col=isBase?C.rust:C.goldD;return `
+    <rect x="${x}" y="118" width="64" height="240" rx="4" fill="${C.panel}" stroke="${col}" stroke-width="${isBase?2:1}"/>
+    <rect x="${x-4}" y="118" width="72" height="10" rx="2" fill="${col}" opacity="0.5"/>
+    <rect x="${x-4}" y="350" width="72" height="10" rx="2" fill="${col}" opacity="0.5"/>
+    <text x="${x+32}" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" fill="${isBase?C.rust:C.gold}">${p[0]}</text>
+    <text x="${x+32}" y="184" text-anchor="middle" font-size="10" fill="${C.parch}">${p[1]}</text>
+    <text x="${x+32}" y="200" text-anchor="middle" font-size="10" fill="${C.parch}">${p[2]}</text>
+    <text x="${x+32}" y="216" text-anchor="middle" font-size="9" fill="${C.muted}">${p[3]}</text>`;}).join('')}
+  <rect x="40" y="360" width="540" height="14" fill="${C.goldD}" opacity="0.5"/>
+  <!-- crack highlight on base pillar -->
+  <path d="M70 232 l8 14 l-6 12 l9 16" fill="none" stroke="${C.rust}" stroke-width="1.6"/>
+  <text x="20" y="404" font-size="12" fill="${C.rust}" font-style="italic">⚠ The most vulnerable pillar (1):</text>
+  <text x="20" y="426" font-size="12.5" fill="${C.parch}">positivism assumes <tspan fill="${C.goldS}">neutral, theory-free observation</tspan> is possible —</text>
+  <text x="20" y="446" font-size="12.5" fill="${C.muted}">and that observation statements simply picture elementary facts. This is what cracks next.</text>
+ </svg>`,
+ cap:'Six assumptions hold up the received view',
+ points:[
+  '<b>1 · Empiricism:</b> sense data are basic, and observation statements (<span class="term">Protokollsätze</span>) mirror elementary facts.',
+  '<b>2 · Theoretical terms</b> are admitted only when tied to controlled observation; <b>3 · theories</b> are linguistic systems with a <span class="term">deductive-nomological</span> backbone.',
+  '<b>4 · Unity:</b> all sciences share methods and logic, so higher sciences <i>reduce</i> — in practice, down to physics.',
+  '<b>5 · Justification only:</b> theories are judged by logic and evidence; the context of discovery is irrelevant. <b>6 · Cumulative progress:</b> stack objective facts toward truth (the faith in this is <span class="term">scientism</span>).',
+  'The <b>most vulnerable assumption</b> is the very first: that <span class="term">neutral, theory-free observation</span> is possible — the pillar the next lesson knocks out.'
+ ],
+ hook:'Six pillars hold up the received view — and the load-bearing one at the base, "we can observe neutrally," is precisely the one about to crack.'
+},
+/* ============================ LESSON 6 ============================ */
+{
+ id:'theory-laden', short:'Theory-Laden', eyebrow:'Problems of Positivism',
+ title:'Observation is <em>Theory-Laden</em>',
+ blurb:'The pillar collapses: there is no neutral, theory-free seeing.',
+ tags:['Wittgenstein','Sellars','Quine','Hanson'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="20" y="22" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">Kepler &amp; Tycho watch the same dawn</text>
+  <!-- eye + sun + horizon -->
+  <circle cx="120" cy="110" r="42" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
+  <circle cx="120" cy="110" r="14" fill="${C.gold}" opacity="0.85"/>
+  ${Array.from({length:12}).map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${120+Math.cos(a)*46}" y1="${110+Math.sin(a)*46}" x2="${120+Math.cos(a)*58}" y2="${110+Math.sin(a)*58}" stroke="${C.goldD}" stroke-width="1.2"/>`;}).join('')}
+  <line x1="40" y1="150" x2="200" y2="150" stroke="${C.muted}" stroke-width="1.2"/>
+  <text x="120" y="172" text-anchor="middle" font-size="10.5" fill="${C.faint}">identical retinal image</text>
+  <path d="M168 90 q40 -20 70 -6" stroke="${C.line}" fill="none" marker-end="url(#ar6)"/>
+  <path d="M168 130 q40 24 70 40" stroke="${C.line}" fill="none" marker-end="url(#ar6)"/>
+  <g transform="translate(245,52)"><rect width="180" height="50" rx="22" fill="${C.panel}" stroke="${C.sage}"/><text x="90" y="22" text-anchor="middle" font-size="12" fill="${C.sage}">Kepler sees:</text><text x="90" y="39" text-anchor="middle" font-size="11" fill="${C.parch}">the earth turns</text></g>
+  <g transform="translate(245,150)"><rect width="180" height="50" rx="22" fill="${C.panel}" stroke="${C.rust}"/><text x="90" y="22" text-anchor="middle" font-size="12" fill="${C.rust}">Tycho sees:</text><text x="90" y="39" text-anchor="middle" font-size="11" fill="${C.parch}">the sun rises</text></g>
+  <text x="445" y="120" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="${C.muted}">"There is more</text>
+  <text x="445" y="140" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="${C.muted}">to seeing than</text>
+  <text x="445" y="160" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="${C.muted}">meets the eye."</text>
+  <text x="445" y="178" font-size="9.5" fill="${C.faint}">— Hanson</text>
+
+  <line x1="20" y1="222" x2="600" y2="222" stroke="${C.line}"/>
+  <rect x="232" y="300" width="156" height="56" rx="10" fill="${C.gold}"/>
+  <text x="310" y="324" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#1a1610">NO NEUTRAL</text>
+  <text x="310" y="343" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#1a1610">OBSERVATION</text>
+  ${[
+    ['Wittgenstein','meaning = use; a "language game", not a picture of facts',30,244],
+    ['Sellars','the "myth of the given" + myth of Jones: inner reports are theory',330,244],
+    ['Quine','two dogmas fall; theory faces experience as a holistic web',30,388],
+    ['Hanson','seeing is theory-laden; theory "puts phenomena into systems"',330,388]
+  ].map(([n,d,x,y])=>`
+    <rect x="${x}" y="${y}" width="260" height="48" rx="9" fill="${C.panel}" stroke="${C.goldD}"/>
+    <text x="${x+14}" y="${y+21}" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">${n}</text>
+    <text x="${x+14}" y="${y+39}" font-size="10.5" fill="${C.muted}">${d}</text>`).join('')}
+  <line x1="160" y1="292" x2="280" y2="312" stroke="${C.goldD}" stroke-dasharray="3 3"/>
+  <line x1="460" y1="292" x2="340" y2="312" stroke="${C.goldD}" stroke-dasharray="3 3"/>
+  <line x1="160" y1="388" x2="280" y2="344" stroke="${C.goldD}" stroke-dasharray="3 3"/>
+  <line x1="460" y1="388" x2="340" y2="344" stroke="${C.goldD}" stroke-dasharray="3 3"/>
+  <defs><marker id="ar6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.muted}" stroke-width="1.3"/></marker></defs>
+ </svg>`,
+ cap:'Four attacks converge on one conclusion',
+ points:[
+  '<b>Wittgenstein</b>\'s turn: meaning is not a picture of facts but <span class="term">use</span> within a <b>language game</b> rooted in a form of life — so there is no timeless link between words and world.',
+  '<b>Sellars</b> attacks the <span class="term">myth of the given</span>: no mental state is directly, infallibly known. His <b>myth of Jones</b> shows inner reports are theory-laden, not raw data.',
+  '<b>Quine</b> ("Two Dogmas"): the analytic/synthetic split and isolated testing both collapse. Statements face experience only as a <span class="term">holistic web</span> — and theory is <b>underdetermined</b> by data (Quine–Duhem).',
+  '<b>Hanson</b>: seeing is theory-laden. Kepler and Tycho receive the same light but observe different things, because <i>"theories put phenomena into systems."</i>',
+  'Together they demolish the positivists\' most vulnerable assumption: that <b>neutral, theory-free observation</b> is possible.'
+ ],
+ hook:'Kepler and Tycho watch the very same dawn and see two different skies — because what you can observe is decided by the theory you already hold.'
+},
+/* ============================ LESSON 7 ============================ */
+{
+ id:'popper', short:'Popper', eyebrow:'Demarcation Revived',
+ title:'Popper: Critique & <em>Falsificationism</em>',
+ blurb:'Don\'t try to confirm theories — try to refute them.',
+ tags:['Falsifiability','Modus tollens','Empirical content'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <!-- asymmetry -->
+  <rect x="20" y="34" width="270" height="118" rx="10" fill="${C.rust}" opacity="0.07"/>
+  <text x="155" y="58" text-anchor="middle" font-size="12.5" fill="${C.rust}">Verification — impossible</text>
+  ${[0,1,2,3,4].map(i=>`<g transform="translate(${42+i*44},78)"><ellipse cx="14" cy="10" rx="13" ry="8" fill="none" stroke="${C.parch}" stroke-width="1.1"/><path d="M14 3 q6 -6 9 0" fill="none" stroke="${C.parch}" stroke-width="1.1"/></g>`).join('')}
+  <text x="155" y="120" text-anchor="middle" font-size="10.5" fill="${C.muted}">a million white swans</text>
+  <text x="155" y="140" text-anchor="middle" font-size="11" fill="${C.faint}" font-style="italic">never proves "all swans white"</text>
+
+  <rect x="330" y="34" width="270" height="118" rx="10" fill="${C.sage}" opacity="0.08"/>
+  <text x="465" y="58" text-anchor="middle" font-size="12.5" fill="${C.sage}">Falsification — certain</text>
+  <g transform="translate(440,72)"><ellipse cx="20" cy="12" rx="18" ry="11" fill="${C.rust}" opacity="0.55"/><path d="M20 2 q8 -8 12 0" fill="none" stroke="${C.rust}" stroke-width="1.6"/></g>
+  <text x="465" y="120" text-anchor="middle" font-size="10.5" fill="${C.muted}">one black swan</text>
+  <text x="465" y="140" text-anchor="middle" font-size="11" fill="${C.sage}" font-style="italic">refutes it for good</text>
+
+  <!-- modus tollens -->
+  <rect x="170" y="172" width="280" height="92" rx="10" fill="${C.panel}" stroke="${C.gold}"/>
+  <text x="310" y="195" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">modus tollens</text>
+  <text x="310" y="220" text-anchor="middle" font-size="13" fill="${C.parch}">If T → P</text>
+  <text x="310" y="240" text-anchor="middle" font-size="13" fill="${C.parch}">not-P</text>
+  <text x="310" y="258" text-anchor="middle" font-size="13" fill="${C.gold}">∴ not-T</text>
+
+  <line x1="20" y1="288" x2="600" y2="288" stroke="${C.line}"/>
+  <text x="20" y="312" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">Empirical content = how much a theory forbids</text>
+  <rect x="20" y="326" width="280" height="150" rx="10" fill="${C.gold}" opacity="0.08"/>
+  <text x="40" y="352" font-size="13" fill="${C.gold}">Bold, improbable conjecture</text>
+  ${[...Array(8)].map((_,i)=>`<text x="${44+(i%4)*62}" y="${380+Math.floor(i/4)*26}" font-size="15" fill="${C.rust}">✗</text>`).join('')}
+  <text x="40" y="446" font-size="11" fill="${C.parch}">forbids many events → high content &amp; risk</text>
+  <text x="40" y="466" font-size="10.5" fill="${C.faint}" font-style="italic">most informative — and most testable</text>
+  <rect x="320" y="326" width="280" height="150" rx="10" fill="${C.bg}" stroke="${C.line}"/>
+  <text x="340" y="352" font-size="13" fill="${C.muted}">Cautious truism</text>
+  <text x="344" y="396" font-size="15" fill="${C.faint}">✗</text>
+  <text x="340" y="446" font-size="11" fill="${C.muted}">forbids almost nothing → low content</text>
+  <text x="340" y="466" font-size="10.5" fill="${C.faint}" font-style="italic">"probable" but uninformative</text>
+ </svg>`,
+ cap:'Verification vs falsification · and the value of bold theories',
+ points:[
+  'Popper keeps the <b>demarcation goal</b> but drops verification and confirmation. The <span class="term">induction problem</span> means a general law can never be conclusively verified.',
+  '<b>Logical asymmetry</b>: no number of confirmations proves a law, but a single counter-instance <i>refutes</i> it. By <span class="term">modus tollens</span> (if T→P, not-P, ∴ not-T), a false prediction makes the theory false — with certainty.',
+  'Method = <span class="term">conjectures and refutations</span>: invent <b>bold, improbable</b> theories, then try ruthlessly to falsify them.',
+  '<b>Empirical content</b> = how much a theory <i>forbids</i>. The more it rules out, the more informative and testable; cautious, probable claims are the least interesting.',
+  'Knowledge stays provisional — "piles driven into a swamp." Theories are <b>corroborated, never verified</b> (Newton gave way to Einstein), and all knowledge is theory-laden — so the positivists\' cumulative growth is abandoned.'
+ ],
+ hook:'You can never prove every swan is white — but one black swan ends the matter. Be bold, then try with all your might to prove yourself wrong.'
+},
+/* ===== Popper · Critical vs Dogmatic ===== */
+{
+ id:'popper-dogmatism', short:'Critical vs Dogmatic', eyebrow:'Popper · The Mark of Rationality',
+ title:'Critical vs <em>Dogmatic</em> Thinking',
+ blurb:'Criticism is the badge of science; immunity is the badge of dogma.',
+ tags:['Anti-dogmatism','Marx & Freud','Ad-hoc rescue'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <!-- balance beam tipping toward criticism -->
+  <line x1="310" y1="40" x2="310" y2="70" stroke="${C.goldD}" stroke-width="2"/>
+  <line x1="150" y1="56" x2="470" y2="84" stroke="${C.gold}" stroke-width="2"/>
+  <circle cx="310" cy="70" r="5" fill="${C.gold}"/>
+  <text x="150" y="44" text-anchor="middle" font-size="11" fill="${C.sage}">criticism</text>
+  <text x="470" y="100" text-anchor="middle" font-size="11" fill="${C.rust}">faith</text>
+  <!-- two columns -->
+  <rect x="20" y="112" width="280" height="250" rx="11" fill="${C.sage}" opacity="0.07"/>
+  <text x="40" y="140" font-family="Cormorant Garamond,serif" font-style="italic" font-size="18" fill="${C.sage}">✓ Critical · science</text>
+  ${['open to refutation by anyone','bold claims, ruthless testing','rejected the moment it fails','"always be critical"','rationality = a critical attitude'].map((t,i)=>`<text x="40" y="${172+i*32}" font-size="12.5" fill="${C.parch}">· ${t}</text>`).join('')}
+  <rect x="320" y="112" width="280" height="250" rx="11" fill="${C.rust}" opacity="0.06"/>
+  <text x="340" y="140" font-family="Cormorant Garamond,serif" font-style="italic" font-size="18" fill="${C.rust}">✗ Dogmatic · pseudo-science</text>
+  ${['explains anything &amp; its opposite','immune to criticism','post-hoc rescues (Marx, Freud)','demands belief, not refutation','historicism → totalitarianism'].map((t,i)=>`<text x="340" y="${172+i*32}" font-size="12.5" fill="${C.muted}">· ${t}</text>`).join('')}
+  <!-- problem band -->
+  <rect x="20" y="382" width="580" height="96" rx="11" fill="${C.panel}" stroke="${C.goldD}"/>
+  <text x="38" y="408" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">…but falsificationism has a problem</text>
+  <text x="38" y="432" font-size="12" fill="${C.muted}">Real scientists rarely reject a theory — they rescue it with <tspan fill="${C.parch}">ad-hoc hypotheses</tspan>, and often succeed.</text>
+  <text x="38" y="452" font-size="12" fill="${C.muted}">With <tspan fill="${C.parch}">no indubitable observations</tspan> (Lakatos), there is no firm rule for when to reject.</text>
+  <text x="38" y="470" font-size="11.5" fill="${C.rust}" font-style="italic">→ strict falsification cannot be the demarcation criterion after all.</text>
+ </svg>`,
+ cap:'Criticism vs faith — and where falsificationism breaks',
+ points:[
+  'For Popper, <b>falsifiability is the hallmark of rationality</b>; the deeper demarcation is a relentlessly <span class="term">critical attitude</span> toward every claim.',
+  '<span class="term">Dogmatic</span> systems explain everything <i>and</i> its negation, sit immune to criticism, and ask for <b>faith</b> — his examples are <b>Marx and Freud</b>, with their post-hoc explanations.',
+  'The point is political too: closed "historicist" systems (Hegel, Marx) pretend to know history\'s laws and tend toward <b>totalitarianism</b>. Criticism is as vital to democracy as to science.',
+  '<b>The problem:</b> real scientists rarely reject a refuted theory — they patch it with <span class="term">ad-hoc hypotheses</span>, and frequently succeed; genuine falsification is rare.',
+  'Since there are <b>no indubitable observations</b> (Lakatos), no hard rule says when to reject — so <b>strict falsification cannot be the criterion</b>, which reopens the door Popper tried to shut.'
+ ],
+ hook:'Marx and Freud could explain anything you threw at them — which is exactly why Popper called them dogma, not science. Yet honest scientists patch their theories too.'
+},
+/* ===== Kuhn · Paradigms & Normal Science ===== */
+{
+ id:'kuhn-paradigms', short:'Paradigms', eyebrow:'Kuhn · The Unit of Science',
+ title:'Kuhn: <em>Paradigms</em> & Normal Science',
+ blurb:'A paradigm is not a theory you hold — it\'s a world you work inside.',
+ tags:['Paradigm','Exemplars','Puzzle-solving'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="175" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">A paradigm is a whole complex</text>
+  <!-- three concentric / stacked zones -->
+  <circle cx="175" cy="200" r="150" fill="none" stroke="${C.goldD}" opacity="0.5"/>
+  <circle cx="175" cy="200" r="150" fill="${C.gold}" opacity="0.05"/>
+  <circle cx="175" cy="200" r="104" fill="none" stroke="${C.goldD}" opacity="0.5"/>
+  <circle cx="175" cy="200" r="56" fill="${C.gold}" opacity="0.16" stroke="${C.gold}"/>
+  <text x="175" y="86" text-anchor="middle" font-size="12.5" fill="${C.parch}">1 · Community / school</text>
+  <text x="175" y="132" text-anchor="middle" font-size="12.5" fill="${C.parch}">2 · Methods · instruments · maths</text>
+  <text x="175" y="196" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" fill="${C.goldS}">3 · Worldview</text>
+  <text x="175" y="214" text-anchor="middle" font-size="10.5" fill="${C.muted}">conceptual frame</text>
+  <text x="175" y="368" text-anchor="middle" font-size="10.5" fill="${C.faint}" font-style="italic">exemplars trained into apprentices</text>
+  <!-- normal science = puzzle solving -->
+  <line x1="350" y1="40" x2="350" y2="360" stroke="${C.line}"/>
+  <text x="480" y="60" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">Normal science = puzzle-solving</text>
+  ${[0,1,2,3].map(r=>[0,1,2,3].map(c=>{const filled=!(r===2&&c===2);return `<rect x="${390+c*38}" y="${90+r*38}" width="34" height="34" rx="4" fill="${filled?C.gold:'none'}" opacity="${filled?0.5:1}" stroke="${C.goldD}"/>`;}).join('')).join('')}
+  <text x="466" y="200" text-anchor="middle" font-size="18" fill="${C.rust}">?</text>
+  <text x="480" y="276" text-anchor="middle" font-size="11.5" fill="${C.parch}">fill the gaps; refine; extend —</text>
+  <text x="480" y="296" text-anchor="middle" font-size="11.5" fill="${C.muted}">never question the framework.</text>
+  <text x="480" y="324" text-anchor="middle" font-size="10.5" fill="${C.faint}" font-style="italic">falsificationism here is counter-productive</text>
+ </svg>`,
+ cap:'The three-part paradigm · and normal science as puzzle-solving',
+ points:[
+  'A <span class="term">paradigm</span> is a whole complex: <b>(1)</b> a community of researchers, <b>(2)</b> shared methods, instruments and mathematical techniques, and <b>(3)</b> a conceptual frame / worldview.',
+  'It decides which <b>data, methods, vocabulary and interpretations</b> are legitimate — without it, research problems would not even exist.',
+  '<span class="term">Exemplars</span> — canonical success-stories — are drilled into apprentices; becoming a scientist is acquiring tacit <b>know-how</b>, not just learning explicit rules.',
+  '<span class="term">Normal science</span> is <b>puzzle-solving</b>: filling gaps, adding precision and extending the paradigm to new domains.',
+  'The framework itself is <b>never criticised</b>; here a Popperian urge to falsify would actually be <b>counter-productive</b> to progress.'
+ ],
+ hook:'A paradigm is not a theory you can drop — it is the community, the instruments and the worldview you live inside while quietly solving its puzzles.'
+},
+/* ============================ LESSON 8 ============================ */
+{
+ id:'kuhn', short:'Revolutions', eyebrow:'Kuhn · Scientific Change',
+ title:'Kuhn: Revolutions & the <em>Phase Model</em>',
+ blurb:'How a science lurches from one settled world into the next.',
+ tags:['Crisis','Revolution','Phase model'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="310" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">The phase model of scientific development</text>
+  <!-- circular cycle -->
+  ${(()=>{const cx=310,cy=250,R=150;const nodes=[
+    ['Pre-paradigmatic','competing schools, no agreed core',-90,C.muted],
+    ['Normal science','puzzle-solving inside one paradigm',-18,C.gold],
+    ['Crisis','anomalies pile up, grip loosens',54,C.rust],
+    ['Revolution','Gestalt switch → new paradigm',126,C.sage],
+    ['New paradigm','normal science resumes…',198,C.gold]
+  ];
+  let arcs='';
+  for(let i=0;i<5;i++){const a1=(nodes[i][2])*Math.PI/180;const a2=(nodes[(i+1)%5][2])*Math.PI/180;
+    const x1=cx+Math.cos(a1)*R, y1=cy+Math.sin(a1)*R, x2=cx+Math.cos(a2)*R, y2=cy+Math.sin(a2)*R;
+    arcs+=`<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" fill="none" stroke="${C.goldD}" stroke-width="1.4" marker-end="url(#ar8)"/>`;}
+  let circles=nodes.map(([t,s,deg,col])=>{const a=deg*Math.PI/180;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
+    const lx=cx+Math.cos(a)*(R+8), ly=cy+Math.sin(a)*(R+8);
+    const anchor = Math.cos(a)>0.3?'start':Math.cos(a)<-0.3?'end':'middle';
+    const ox = anchor==='start'?12:anchor==='end'?-12:0;
+    const oy = Math.sin(a)>0.3? 30 : Math.sin(a)<-0.3? -16 : 4;
+    return `<circle cx="${x}" cy="${y}" r="9" fill="${col}"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${col}" opacity="0.4"/>
+      <text x="${lx+ox}" y="${ly+oy}" text-anchor="${anchor}" font-family="Cormorant Garamond,serif" font-size="15" fill="${C.parch}">${t}</text>
+      <text x="${lx+ox}" y="${ly+oy+15}" text-anchor="${anchor}" font-size="10" fill="${C.faint}">${s}</text>`;}).join('');
+  return arcs+circles;})()}
+  <text x="310" y="246" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="${C.goldD}">no cumulative</text>
+  <text x="310" y="262" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="${C.goldD}">progress —</text>
+  <text x="310" y="278" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="${C.goldD}">just change</text>
+  <defs><marker id="ar8" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="${C.goldD}" stroke-width="1.4"/></marker></defs>
+ </svg>`,
+ cap:'Normal science and revolution, turning in a cycle',
+ points:[
+  'Kuhn\'s <span class="term">phase model</span>: <b>pre-paradigmatic</b> (competing schools) → <b>normal science</b> → <b>crisis</b> → <b>revolution</b> → a new paradigm — then the cycle repeats.',
+  'Mounting <b>anomalies</b> that a paradigm cannot absorb build into a <span class="term">crisis</span>; the rules loosen and a "young guard" promises a better way.',
+  'A <span class="term">scientific revolution</span> resembles a <b>political revolution</b> — won by persuasion and propaganda, not neutral evidence, since the new paradigm has no results yet.',
+  'The change is a <b>Gestalt switch / conversion</b>; a paradigm cannot be dropped until a replacement is chosen, or research would simply stop.',
+  'Because the world is then seen <i>differently</i>, there is <b>no cumulative progress</b> toward one true picture — history and society sit at the core of science.'
+ ],
+ hook:'Science doesn\'t climb a ladder of facts — it cycles: solve puzzles, hit a wall of anomalies, switch glasses entirely, and begin again in a new world.'
+},
+/* ===== Kuhn · Incommensurability ===== */
+{
+ id:'kuhn-incommensurability', short:'Incommensurability', eyebrow:'Kuhn · Relativism',
+ title:'<em>Incommensurability</em> & Relativism',
+ blurb:'Rival paradigms share no common measure — and no neutral umpire.',
+ tags:['Gestalt switch','No neutral facts','Telescope'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="160" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">The Gestalt switch</text>
+  <!-- ambiguous duck-rabbit head -->
+  <g transform="translate(60,50)">
+   <path d="M40 70 q-30 -6 -36 -14 q-6 -10 8 -12 q-14 -10 6 -14 q26 -4 60 6 q40 12 56 34 q14 22 -2 40 q-22 22 -58 18 q-34 -4 -38 -30 q-2 -16 4 -28 Z" fill="${C.panel}" stroke="${C.gold}" stroke-width="1.5"/>
+   <circle cx="92" cy="58" r="4.5" fill="${C.gold}"/>
+   <!-- bill / ears tips on the left -->
+   <path d="M4 56 q-2 4 0 8" fill="none" stroke="${C.gold}" stroke-width="1.5"/>
+   <text x="-6" y="40" text-anchor="end" font-size="11" fill="${C.sage}">duck’s bill â</text>
+   <text x="-6" y="58" text-anchor="end" font-size="11" fill="${C.sage}">(facing left)</text>
+   <text x="150" y="40" font-size="11" fill="${C.rust}">â rabbit’s ears</text>
+   <text x="150" y="58" font-size="11" fill="${C.rust}">(facing right)</text>
+  </g>
+  <text x="160" y="180" text-anchor="middle" font-size="11" fill="${C.muted}">one figure, two readings — never both at once</text>
+  <text x="160" y="198" text-anchor="middle" font-size="10.5" fill="${C.faint}" font-style="italic">you switch by a near-voluntary conversion</text>
+
+  <!-- two non-overlapping worlds -->
+  <text x="460" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">No common measure</text>
+  <circle cx="400" cy="120" r="62" fill="${C.sage}" opacity="0.10" stroke="${C.sage}"/>
+  <text x="400" y="118" text-anchor="middle" font-size="12.5" fill="${C.sage}">Paradigm A</text>
+  <text x="400" y="136" text-anchor="middle" font-size="10" fill="${C.faint}">its own facts</text>
+  <circle cx="520" cy="120" r="62" fill="${C.rust}" opacity="0.09" stroke="${C.rust}"/>
+  <text x="520" y="118" text-anchor="middle" font-size="12.5" fill="${C.rust}">Paradigm B</text>
+  <text x="520" y="136" text-anchor="middle" font-size="10" fill="${C.faint}">its own facts</text>
+  <line x1="438" y1="120" x2="482" y2="120" stroke="${C.muted}" stroke-dasharray="4 4"/>
+  <line x1="448" y1="108" x2="472" y2="132" stroke="${C.rust}" stroke-width="2"/>
+  <line x1="472" y1="108" x2="448" y2="132" stroke="${C.rust}" stroke-width="2"/>
+  <text x="460" y="206" text-anchor="middle" font-size="10.5" fill="${C.muted}">no theory-neutral facts to bridge them</text>
+
+  <line x1="20" y1="240" x2="600" y2="240" stroke="${C.line}"/>
+  <rect x="20" y="258" width="580" height="120" rx="11" fill="${C.panel}" stroke="${C.goldD}"/>
+  <text x="40" y="286" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="${C.goldS}">Galileo’s telescope</text>
+  <text x="40" y="312" font-size="12" fill="${C.muted}">His Aristotelian opponents <tspan fill="${C.parch}">refused to look</tspan> — within their frame it gave no</text>
+  <text x="40" y="332" font-size="12" fill="${C.muted}">legitimate data about the heavens. There was no compelling rational reason to accept it.</text>
+  <text x="40" y="360" font-size="12" fill="${C.rust}" font-style="italic">→ paradigms make their own data → no demarcation criterion → relativism looms.</text>
+ </svg>`,
+ cap:'Two readings, two worlds — with no bridge between',
+ points:[
+  'Competing paradigms are <span class="term">incommensurable</span>: there is <b>no shared, theory-neutral standard</b> by which to rank them.',
+  'Each paradigm <b>makes its own data</b>, so "facts" cannot act as a neutral court to decide which paradigm is better or more progressive.',
+  'A shift is a <span class="term">Gestalt switch</span> — like the duck-rabbit, you see one reading or the other; moving between them is closer to <b>conversion</b> than proof.',
+  'Galileo\'s opponents <b>refused to look through the telescope</b>: within their Aristotelian frame it yielded no legitimate data, and no argument compelled them.',
+  'The upshot: <b>no demarcation criterion</b> survives and a slide toward <span class="term">relativism</span> looks hard to resist — though Kuhn himself was never comfortable with the label.'
+ ],
+ hook:'Like the duck-rabbit, two paradigms can\'t both be in view at once — and there is no neutral fact to settle which way you ought to be looking.'
+},
+/* ============================ LESSON 9 ============================ */
+{
+ id:'lakatos', short:'Lakatos', eyebrow:'Rescuing Rationality',
+ title:'Lakatos: <em>Research Programmes</em>',
+ blurb:'Keep the dogmatism, but let programmes compete on results.',
+ tags:['Hard core','Protective belt','Empirical content'],
+ svg:`<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+  <text x="155" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">Anatomy of a programme</text>
+  <!-- core + belt -->
+  <circle cx="155" cy="150" r="100" fill="${C.goldD}" opacity="0.10" stroke="${C.goldD}" stroke-dasharray="4 4"/>
+  ${Array.from({length:7}).map((_,i)=>{const a=i*(2*Math.PI/7)-Math.PI/2;return `<g transform="translate(${155+Math.cos(a)*72},${150+Math.sin(a)*72})"><circle r="15" fill="${C.panel}" stroke="${C.goldD}"/><text y="3" text-anchor="middle" font-size="8" fill="${C.muted}">aux</text></g>`;}).join('')}
+  <circle cx="155" cy="150" r="40" fill="${C.gold}"/>
+  <text x="155" y="146" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#1a1610">hard</text>
+  <text x="155" y="162" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#1a1610">core</text>
+  <text x="155" y="278" text-anchor="middle" font-size="10.5" fill="${C.muted}">core = protected (negative heuristic)</text>
+  <text x="155" y="294" text-anchor="middle" font-size="10.5" fill="${C.faint}">belt of auxiliary hypotheses absorbs anomalies</text>
+
+  <line x1="305" y1="40" x2="305" y2="300" stroke="${C.line}"/>
+  <text x="460" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15.5" fill="${C.gold}">The race for empirical content</text>
+  <!-- progressive -->
+  <text x="340" y="58" font-size="12" fill="${C.sage}">✓ Progressive</text>
+  ${[18,30,44,60].map((h,i)=>`<rect x="${340+i*32}" y="${130-h}" width="22" height="${h}" rx="3" fill="${C.sage}" opacity="0.85"/>`).join('')}
+  <path d="M340 132 L478 132" stroke="${C.line}"/>
+  <text x="408" y="150" text-anchor="middle" font-size="10" fill="${C.muted}">predicts new facts (→ Uranus)</text>
+  <!-- degenerating -->
+  <text x="340" y="190" font-size="12" fill="${C.rust}">✗ Degenerating</text>
+  ${[60,46,34,24].map((h,i)=>`<rect x="${340+i*32}" y="${262-h}" width="22" height="${h}" rx="3" fill="${C.rust}" opacity="0.7"/>`).join('')}
+  <path d="M340 264 L478 264" stroke="${C.line}"/>
+  <text x="408" y="282" text-anchor="middle" font-size="10" fill="${C.muted}">only ad-hoc patches, no new facts</text>
+
+  <line x1="20" y1="320" x2="600" y2="320" stroke="${C.line}"/>
+  <text x="20" y="346" font-size="12" fill="${C.muted}"><tspan fill="${C.goldS}">Test of superiority:</tspan> does the programme\'s <tspan font-style="italic">empirical content increase?</tspan></text>
+  <text x="20" y="370" font-size="12" fill="${C.muted}">Within a programme — Kuhnian dogmatism. <tspan fill="${C.goldS}">Between</tspan> programmes — Popperian choice.</text>
+  <text x="20" y="394" font-size="11.5" fill="${C.faint}" font-style="italic">An a-posteriori rational reconstruction: relativism kept at bay, even if there is no exact measure of content.</text>
+ </svg>`,
+ cap:'Hard core, protective belt, and the contest between programmes',
+ points:[
+  'A <span class="term">research programme</span> is a series of theories sharing a <b>hard core</b> of theses held fixed (the <span class="term">negative heuristic</span> — refutation is not allowed here).',
+  'Around it sits a <b>protective belt</b> of auxiliary hypotheses, freely modified to absorb awkward results — exactly the Kuhnian dogmatism Popper hated.',
+  'A programme is <span class="term">progressive</span> when its <b>empirical content increases</b> — it anticipates and finds new facts (Kepler\'s odd theory → the discovery of Uranus).',
+  'It is <span class="term">degenerating</span> when it only survives by ever-new ad-hoc excuses that predict nothing new.',
+  'This gives an <b>a-posteriori</b> rational reconstruction: dogmatism reigns <i>inside</i> a programme, yet rational choice <i>between</i> programmes keeps relativism at bay.'
+ ],
+ hook:'Two programmes race. The one still throwing out new, confirmed facts wins; the one patching itself with excuses is quietly dying.'
+}
+];
+
+/* ============================ FLASHCARDS ============================ */
+const FLASHCARDS = [
+ ['Empiricists','Locke\'s view of the mind at birth?','A <b>tabula rasa</b> — a blank slate with no innate ideas; all knowledge comes from experience.'],
+ ['Empiricists','What is representationalism?','The mind has no direct access to objects; it knows them only through <b>ideas that represent</b> them.'],
+ ['Empiricists','Primary vs secondary qualities (Locke)?','<b>Primary</b> (size, shape, motion) produce ideas resembling their cause; <b>secondary</b> (colour, sound) are produced in us and resemble nothing.'],
+ ['Empiricists','Berkeley\'s slogan and position?','"To be is to be perceived." A thorough <b>idealist/immaterialist</b> — objective reality is sustained by God\'s perception.'],
+ ['Empiricists','Hume: impressions vs ideas?','<b>Impressions</b> are vivid sensations; <b>ideas</b> are their fainter copies. Complex ideas are recombined simple ideas.'],
+ ['Empiricists','Hume\'s three laws of association?','<b>Resemblance, contiguity, and cause &amp; effect.</b>'],
+ ['Empiricists','Kant\'s answer to Hume?','Order can\'t come from experience, so it comes from innate <b>categories of the mind</b>; the thing-in-itself stays unknowable.'],
+ ['Empiricists','What is indirect realism (Helmholtz)?','We never know objects directly — perception is <b>unconscious inference</b> built from a store of past experience.'],
+ ['Induction','State the problem of induction.','No number of observed instances can guarantee a universal law; a future counter-example is always possible. <b>Certainty is unfounded.</b>'],
+ ['Induction','What three things do we actually observe in "causation"?','<b>Contiguity, succession, and constant conjunction</b> — never necessity itself.'],
+ ['Induction','Where does the idea of necessity come from, for Hume?','From a <b>habit of mind</b> that the imagination <i>projects</i> onto the world; it is not in experience.'],
+ ['Positivism','Comte\'s law of three stages?','<b>Theological → Metaphysical → Positive.</b> The positive stage rests on observation and verified relations alone.'],
+ ['Positivism','Mach\'s basic claim about the world?','"The world consists only of our sensations." Bodies, matter and the self are bundles of neutral <b>elements</b>.'],
+ ['Positivism','For Mach, what is the goal of science?','The most <b>economical description</b> of relations between sensations — not explanation by hidden causes.'],
+ ['Positivism','Why does Mach argue for unity of science?','Every science studies the same <b>elements</b>; they differ only in which relations they attend to.'],
+ ['Demarcation','What is a demarcation criterion?','A universal, ahistoric, <b>algorithmic</b> rule separating genuine science from pseudo-science.'],
+ ['Demarcation','Which criteria did the positivists and Popper propose?','Positivists: <b>verifiability</b>. Popper: <b>falsifiability</b>. Neither succeeds.'],
+ ['Demarcation','Post-positivist conclusion on demarcation?','No hard-and-fast rule guarantees rationality; theory choice is <b>socially and historically determined</b>.'],
+ ['Logical Positivism','The verifiability theory of meaning?','A statement\'s meaning <i>is</i> its method of verification. Unverifiable statements are literally <b>meaningless</b>.'],
+ ['Logical Positivism','What are correspondence rules for?','To link unobservable <b>theoretical terms</b> (electron, personality) to observation statements.'],
+ ['Logical Positivism','What is the deductive-nomological model?','Explanation = subsuming an event under a <b>general law</b> from which it can be logically deduced.'],
+ ['Logical Positivism','Justification vs discovery?','<b>Justification</b> (logic, evidence) is all that counts; <b>discovery</b> (the messy human process) is irrelevant.'],
+ ['Logical Positivism','What does "unity of science" mean in practice?','All sciences reduce, via bridge laws, down to physics — effectively annexation by physics.'],
+ ['Logical Positivism','Who were the Vienna Circle and what did they want?','The <b>Wiener Kreis</b> (Schlick, Carnap, Neurath, Feigl…) — scientists who wanted philosophy as exact as physics, under the banner of <b>logical empiricism</b>.'],
+ ['Logical Positivism','Name the six assumptions of the received view.','(1) observation statements mirror facts; (2) theoretical terms via correspondence; (3) deductive-nomological structure; (4) unity/reduction; (5) justification only; (6) cumulative progress.'],
+ ['Theory-Laden','Wittgenstein\'s later theory of meaning?','<b>Meaning is use</b> within a "language game" tied to a form of life — not a picture of facts.'],
+ ['Theory-Laden','What is the "myth of the given" (Sellars)?','The false idea that some mental states are directly, infallibly, privately <b>given</b> to us.'],
+ ['Theory-Laden','Point of Sellars\' "myth of Jones"?','Inner mental reports are <b>theory-laden and fallible</b>, not direct access to raw data.'],
+ ['Theory-Laden','Quine\'s two dogmas of empiricism?','(1) the <b>analytic/synthetic</b> distinction; (2) that statements can be <b>tested in isolation</b>. Both fall.'],
+ ['Theory-Laden','What is epistemological holism?','Statements face experience only "as a corporate body" — the whole web stands trial, not single claims.'],
+ ['Theory-Laden','The Quine–Duhem thesis?','Theories are <b>underdetermined</b> by data; any statement can be saved by adjusting the system elsewhere.'],
+ ['Theory-Laden','Hanson\'s thesis about observation?','<b>Seeing is theory-laden</b> — Kepler and Tycho receive the same light but observe different things.'],
+ ['Popper','Why is verification impossible for laws?','The induction problem: a universal law covers an infinite domain and can never be conclusively confirmed.'],
+ ['Popper','The logical asymmetry Popper exploits?','No confirmation proves a law, but one counter-instance refutes it — via <b>modus tollens</b> (if T→P, not-P, ∴ not-T).'],
+ ['Popper','What makes a good theory, for Popper?','One that is <b>bold and forbids a lot</b> — high empirical content — and is exposed to ruthless tests.'],
+ ['Popper','Corroborated vs verified?','Surviving tests <b>corroborates</b> a theory provisionally; it is never finally verified ("piles in a swamp").'],
+ ['Popper','Popper\'s demarcation criterion?','<b>Falsifiability.</b> Pseudo-science (Marx, Freud) is dogmatic and immune to refutation.'],
+ ['Popper','A problem with falsificationism?','Real scientists rescue theories with <b>ad-hoc hypotheses</b> rather than rejecting them — and often succeed.'],
+ ['Kuhn','What is a paradigm?','A whole complex: community + methods/instruments + worldview that fixes legitimate data, methods and interpretation.'],
+ ['Kuhn','What is normal science?','<b>Puzzle-solving</b> inside an unquestioned paradigm — never criticising the framework itself.'],
+ ['Kuhn','Kuhn\'s phase model?','Pre-paradigmatic → normal science → crisis → revolution → new paradigm → (loop).'],
+ ['Kuhn','What does incommensurable mean?','Competing paradigms cannot be <b>rationally compared</b>; each makes its own data, so no neutral test decides.'],
+ ['Kuhn','Why no cumulative progress in Kuhn?','After a revolution the world is seen <i>differently</i>, not more truly — a Gestalt switch, not an ascent.'],
+ ['Lakatos','Hard core vs protective belt?','The <b>hard core</b> is fixed and protected; the <b>protective belt</b> of auxiliary hypotheses is modified to absorb anomalies.'],
+ ['Lakatos','Progressive vs degenerating programme?','<b>Progressive</b>: empirical content grows, new facts predicted. <b>Degenerating</b>: only ad-hoc patches, no new facts.'],
+ ['Lakatos','How does Lakatos keep relativism at bay?','Dogmatism reigns <i>within</i> a programme, but rational choice <i>between</i> programmes is possible a-posteriori.']
+];
+
+/* ============================ MCQ ============================ */
+const MCQS = [
+ ['Empiricists','According to Locke, the mind at birth is best described as:',
+  ['Pre-loaded with innate ideas','A tabula rasa shaped by experience','A bundle of sensations only','A set of Kantian categories'],1,
+  'Locke held the mind is a <b>tabula rasa</b> (blank slate); all ideas derive from experience. Innate ideas are exactly what he denied.'],
+ ['Induction','Hume argues that when we judge one event to cause another, what we actually observe is only:',
+  ['A necessary connection','Contiguity, succession and constant conjunction','A logical entailment','The hidden power in objects'],1,
+  'We observe only <b>contiguity, succession and constant conjunction</b>. Necessity is never observed — the mind projects it as a habit.'],
+ ['Induction','The "problem of induction" shows that:',
+  ['Deduction is unreliable','Universal laws can never be conclusively verified by observation','Observation is impossible','Causation does not exist'],1,
+  'However many confirming instances we gather, a universal law covers an open-ended set of cases, so <b>certainty is never reached</b>.'],
+ ['Positivism','Comte\'s three stages, in order, are:',
+  ['Positive → metaphysical → theological','Theological → metaphysical → positive','Metaphysical → positive → theological','Empirical → rational → positive'],1,
+  'Comte\'s law of three stages runs <b>theological → metaphysical → positive</b>, ending with knowledge resting on observation alone.'],
+ ['Positivism','For Ernst Mach, the proper aim of science is to:',
+  ['Reveal the hidden causes behind phenomena','Give the most economical description of relations between sensations','Verify the thing-in-itself','Falsify bold conjectures'],1,
+  'Mach replaced explanation-by-causes with <b>economical description</b> of functional relations between sensations (or "elements").'],
+ ['Logical Positivism','On the verifiability theory of meaning, "God is love" is:',
+  ['False','True','Meaningless — it cannot even be false','A synthetic a-priori truth'],2,
+  'With no specifiable way to verify it, the statement is <b>literally meaningless</b> for the positivists — not even capable of being false.'],
+ ['Logical Positivism','Correspondence rules were introduced to:',
+  ['Eliminate all theoretical terms','Connect unobservable theoretical terms to observation statements','Prove theories true','Separate justification from discovery'],1,
+  'They link unobservables (e.g. "intelligence") to observations (e.g. "IQ score"), keeping such terms scientifically respectable.'],
+ ['Logical Positivism','In the standard view, the context of discovery is:',
+  ['The only thing that matters','Irrelevant to a theory\'s scientific status','The basis of falsification','Identical to justification'],1,
+  'Only the <b>context of justification</b> counts; how a scientist happened to think of an idea is left to psychologists.'],
+ ['Theory-Laden','Wittgenstein\'s later philosophy holds that the meaning of a word is:',
+  ['What it pictures in the world','Its use within a language game','Its method of verification','Its logical form'],1,
+  'The later Wittgenstein replaced the picture theory with <b>meaning as use</b> inside a language game and form of life.'],
+ ['Theory-Laden','Sellars\' "myth of Jones" is meant to show that:',
+  ['Mental states are directly and infallibly given','Reports of inner states are theory-laden and fallible','Behaviourism is correct','Introspection is reliable'],1,
+  'Jones invents a <b>theory</b> of inner speech; the moral is that mental reports are theoretical and fallible, not raw given data.'],
+ ['Theory-Laden','Quine\'s epistemological holism claims that:',
+  ['Each statement is tested in isolation','Statements face experience only as a whole web','Analytic truths are immune to revision','Observation is theory-free'],1,
+  'Statements meet "the tribunal of sense experience not individually but as a corporate body" — the whole web stands trial.'],
+ ['Theory-Laden','In Hanson\'s dawn example, Kepler and Tycho:',
+  ['See the same thing and interpret it later','Receive the same light but observe different things','Have different retinas','Agree on what they see'],1,
+  'Hanson\'s point: the "what" is in the seeing from the outset, so identical stimulation yields <b>different observations</b> — seeing is theory-laden.'],
+ ['Popper','Popper replaced verification with falsification because:',
+  ['Confirmation is easier to measure','Only refutation is logically conclusive (modus tollens)','Theories are certain','Induction is valid'],1,
+  'A single false prediction refutes a theory with certainty by <b>modus tollens</b>, whereas no amount of confirmation proves a universal law.'],
+ ['Popper','For Popper, the best theory among survivors is the one that:',
+  ['Is most probable and cautious','Forbids the most — has the highest empirical content','Has been confirmed most often','Avoids bold claims'],1,
+  'The more a theory forbids, the more <b>empirical content</b> (and risk) it carries; cautious, probable claims are the least informative.'],
+ ['Kuhn','For Kuhn, two competing paradigms are "incommensurable", meaning:',
+  ['They can be ranked by a neutral test','No theory-neutral comparison of their merits is possible','They share all their data','One is always falsified by the other'],1,
+  'Each paradigm "makes its own data," so there is <b>no neutral standard</b> to rationally decide between them — undermining demarcation.'],
+ ['Kuhn','In Kuhn\'s phase model, "normal science" is characterised as:',
+  ['Constant attempts to falsify the paradigm','Puzzle-solving within an unquestioned framework','A period of revolution','Pre-paradigmatic disagreement'],1,
+  'Normal science is <b>puzzle-solving</b>: refining and extending the paradigm without ever criticising the framework itself.'],
+ ['Lakatos','In a Lakatosian research programme, the hard core is:',
+  ['Freely revised to fit data','Held fixed and shielded from refutation','The same as the protective belt','Tested directly against observation'],1,
+  'The <b>hard core</b> is protected by the negative heuristic; the surrounding <b>protective belt</b> of auxiliary hypotheses absorbs anomalies.'],
+ ['Lakatos','A research programme is "degenerating" when it:',
+  ['Predicts and discovers novel facts','Survives only through ad-hoc hypotheses that yield no new facts','Increases its empirical content','Has a strong hard core'],1,
+  'Degeneration = patching the core with ever-new ad-hoc excuses while <b>predicting nothing new</b>. Progressive programmes grow in empirical content.']
+];
+
+/* =====================================================================
+   RENDER + INTERACTION
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---- view switching ---- */
+$$('.navbtn').forEach(b=>b.addEventListener('click',()=>{
+  $$('.navbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const v=b.dataset.view;
+  $$('.view').forEach(x=>x.classList.remove('active'));
+  $('#'+v).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+function goView(v){ $$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+  $$('.view').forEach(x=>x.classList.toggle('active',x.id===v)); window.scrollTo({top:0}); }
+
+/* ---- OVERVIEW grid ---- */
+const ovc=document.getElementById('ovCount'); if(ovc) ovc.textContent=LESSONS.length;
+const og=$('#overviewGrid');
+LESSONS.forEach((l,i)=>{
+  const d=document.createElement('div'); d.className='card';
+  d.innerHTML=`<div class="num">Lesson ${String(i+1).padStart(2,'0')}</div>
+    <h3>${l.title.replace(/<\/?em>/g,'')}</h3>
+    <p>${l.blurb}</p>
+    <div class="tags">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`;
+  d.addEventListener('click',()=>{ goView('lessons'); showLesson(i); });
+  og.appendChild(d);
+});
+
+/* ---- LESSONS ---- */
+let curLesson=0;
+const chips=$('#lessonChips');
+LESSONS.forEach((l,i)=>{
+  const c=document.createElement('button'); c.className='chip'; c.textContent=l.short;
+  c.addEventListener('click',()=>showLesson(i)); chips.appendChild(c);
+});
+function showLesson(i){
+  curLesson=i; const l=LESSONS[i];
+  $$('#lessonChips .chip').forEach((c,k)=>c.classList.toggle('active',k===i));
+  $('#lessonStage').innerHTML=`
+    <div class="lesson">
+      <div class="lesson-figure">${l.svg}<div class="fig-cap">${l.cap}</div></div>
+      <div class="lesson-body">
+        <div class="l-eyebrow">${l.eyebrow} · ${String(i+1).padStart(2,'0')} / ${LESSONS.length}</div>
+        <h2>${l.title}</h2>
+        <ul class="keypoints">${l.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+        <div class="hook"><div class="htag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>Memory hook</div><p>${l.hook}</p></div>
+      </div>
+    </div>`;
+  $('#prevLesson').disabled=i===0; $('#nextLesson').disabled=i===LESSONS.length-1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#prevLesson').addEventListener('click',()=>curLesson>0&&showLesson(curLesson-1));
+$('#nextLesson').addEventListener('click',()=>curLesson<LESSONS.length-1&&showLesson(curLesson+1));
+showLesson(0);
+
+/* ---- FLASHCARDS ---- */
+let fcData=[...FLASHCARDS], fcTopic='All';
+const topics=['All',...new Set(FLASHCARDS.map(f=>f[0]))];
+const fcFilter=$('#fcFilter');
+topics.forEach(t=>{
+  const c=document.createElement('button'); c.className='chip'+(t==='All'?' active':''); c.textContent=t;
+  c.addEventListener('click',()=>{ fcTopic=t; $$('#fcFilter .chip').forEach(x=>x.classList.toggle('active',x.textContent===t)); renderFC(); });
+  fcFilter.appendChild(c);
+});
+function renderFC(){
+  const list=fcData.filter(f=>fcTopic==='All'||f[0]===fcTopic);
+  $('#fcCount').textContent=`${list.length} card${list.length!==1?'s':''}`;
+  $('#fcGrid').innerHTML=list.map(([topic,q,a])=>`
+    <div class="flip" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><div class="fc-topic">${topic}</div><div class="q">${q}</div><span class="flip-hint">tap to flip</span></div>
+        <div class="flip-face flip-back"><div class="fc-topic">Answer</div><div class="a">${a}</div></div>
+      </div>
+    </div>`).join('');
+  $$('#fcGrid .flip').forEach(f=>{
+    const t=()=>f.classList.toggle('flipped');
+    f.addEventListener('click',t);
+    f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+  });
+}
+$('#fcShuffle').addEventListener('click',()=>{ for(let i=fcData.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcData[i],fcData[j]]=[fcData[j],fcData[i]];} renderFC(); });
+$('#fcReset').addEventListener('click',()=>{ fcData=[...FLASHCARDS]; fcTopic='All'; $$('#fcFilter .chip').forEach(x=>x.classList.toggle('active',x.textContent==='All')); renderFC(); });
+renderFC();
+
+/* ---- MCQ ---- */
+let answered=new Array(MCQS.length).fill(false), correct=0;
+$('#mcqTotal').textContent=MCQS.length;
+function renderMCQ(){
+  $('#mcqStage').innerHTML=MCQS.map(([topic,q,opts,ans,exp],qi)=>`
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q${String(qi+1).padStart(2,'0')}</span><span class="qtopic">${topic}</span></div>
+      <div class="qtext">${q}</div>
+      <div class="opts" data-q="${qi}" data-ans="${ans}">
+        ${opts.map((o,oi)=>`<button class="opt" data-o="${oi}"><span class="mark">${String.fromCharCode(65+oi)}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div class="explain" id="exp-${qi}"></div>
+    </div>`).join('');
+  $$('#mcqStage .opts').forEach(box=>{
+    box.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        const qi=+box.dataset.q, ans=+box.dataset.ans, choice=+opt.dataset.o;
+        if(answered[qi])return; answered[qi]=true;
+        box.querySelectorAll('.opt').forEach(o=>o.classList.add('locked'));
+        box.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');
+        const ok=choice===ans;
+        if(!ok) opt.classList.add('wrong'); else correct++;
+        const exp=$('#exp-'+qi); exp.classList.add('show');
+        exp.innerHTML=`<span class="verdict">${ok?'Correct.':'Not quite.'}</span>${MCQS[qi][4]}`;
+        updateScore();
+      });
+    });
+  });
+}
+function updateScore(){
+  const done=answered.filter(Boolean).length;
+  $('#mcqScore').textContent=correct;
+  $('#mcqBar').style.width=(done/MCQS.length*100)+'%';
+}
+$('#mcqReset').addEventListener('click',()=>{ answered=new Array(MCQS.length).fill(false); correct=0; renderMCQ(); updateScore(); window.scrollTo({top:document.querySelector('#mcq').offsetTop-20}); });
+renderMCQ();
+</script>
+</body>
+</html>
